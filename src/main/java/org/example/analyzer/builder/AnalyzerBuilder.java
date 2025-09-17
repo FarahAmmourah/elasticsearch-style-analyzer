@@ -1,36 +1,37 @@
 package org.example.analyzer.builder;
 
-import org.example.analyzer.Analyzer;
-import org.example.analyzer.enums.CharFilterType;
-import org.example.analyzer.enums.TokenFilterType;
-import org.example.analyzer.enums.TokenizerType;
+import org.example.analyzer.*;
+import org.example.analyzer.core.AnalyzerImpl;
+import org.example.analyzer.enums.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class AnalyzerBuilder {
-    // TODO: keep internal ordered lists of charFilters and tokenFilters, and a tokenizer
+    private final List<CharFilterType> charFilters = new ArrayList<>();
+    private TokenizerType tokenizerType;
+    private final List<TokenFilterType> tokenFilters = new ArrayList<>();
+
     public static AnalyzerBuilder create() {
-        // TODO
-        throw new UnsupportedOperationException("impl me");
+        return new AnalyzerBuilder();
     }
 
     public AnalyzerBuilder addCharFilter(CharFilterType type) {
-        // TODO (append in order)
-        throw new UnsupportedOperationException("impl me");
+        this.charFilters.add(type);
+        return this;
     }
 
     public AnalyzerBuilder tokenizer(TokenizerType type) {
-        // TODO (set tokenizer)
-        throw new UnsupportedOperationException("impl me");
+        this.tokenizerType = type;
+        return this;
     }
 
     public AnalyzerBuilder addTokenFilter(TokenFilterType type) {
-        // TODO (append in order)
-        throw new UnsupportedOperationException("impl me");
+        this.tokenFilters.add(type);
+        return this;
     }
 
-    /** Build an Analyzer that executes: charFilters -> tokenizer -> tokenFilters */
     public Analyzer build() {
-        // TODO (validate tokenizer set; return AnalyzerImpl with resolved components)
-        throw new UnsupportedOperationException("impl me");
+        return new AnalyzerImpl(charFilters, tokenizerType, tokenFilters);
     }
 }
-
