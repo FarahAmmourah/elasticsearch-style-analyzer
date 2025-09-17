@@ -16,7 +16,8 @@ public class Stemmer {
         if (lower.endsWith("es") && lower.length() > 3) return lower.substring(0, lower.length() - 2);
 
         if (lower.endsWith("s") && lower.length() > 2 && !lower.endsWith("'s")) {
-            return lower.substring(0, lower.length() - 1);}
+            return lower.substring(0, lower.length() - 1);
+        }
 
         if (lower.endsWith("ly") && lower.length() > 3) return lower.substring(0, lower.length() - 2);
 
